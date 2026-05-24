@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-marketplace.json",
+  "name": "skills",
+  "owner": {
+    "name": "brotzky",
+    "url": "https://github.com/brotzky"
+  },
+  "plugins": [
+    {
+      "name": "perf",
+      "source": "./perf",
+      "description": "Agent-loadable skills distilled from performance.dev articles — performance, design, and architecture playbooks."
+    }
+  ]
+}
