@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "perf",
-      "source": "./perf",
+      "name": "performance",
+      "source": "./performance",
       "description": "Agent-loadable skills distilled from performance.dev articles — performance, design, and architecture playbooks."
     }
   ]

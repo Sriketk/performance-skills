@@ -17,7 +17,7 @@ From within Claude Code, first add the marketplace:
 Then install the plugin:
 
 ```bash
-/plugin install perf@skills
+/plugin install performance@skills
 ```
 
 This installs every skill at once, making them available across all your projects. Claude Code auto-loads each one when the task description matches.
@@ -75,10 +75,10 @@ This repo is auto-synced from the canonical content store on performance.dev. Do
 
 | Path | Auto-synced | Purpose |
 |---|---|---|
-| `perf/skills/<name>/SKILL.md` | yes | Per-skill agent file in [Claude Agent SDK format](https://docs.claude.com/en/docs/claude-code/skills) |
+| `performance/skills/<name>/SKILL.md` | yes | Per-skill agent file in [Claude Agent SDK format](https://docs.claude.com/en/docs/claude-code/skills) |
 | `CLAUDE.md` | yes | Concatenated skills, formatted as project-level Claude Code instructions |
 | `.cursor/rules/perf-guidelines.mdc` | yes | Same content, formatted as a Cursor project rule |
 | `.claude-plugin/marketplace.json` | no | Plugin marketplace manifest (`name: skills`) |
-| `perf/.claude-plugin/plugin.json` | no | Plugin manifest for the `perf` plugin |
+| `performance/.claude-plugin/plugin.json` | no | Plugin manifest for the `performance` plugin |
 | `CURSOR.md` | no | Docs for the Cursor setup |
 | `README.md` | no | You are here |
