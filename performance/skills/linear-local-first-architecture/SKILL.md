@@ -283,6 +283,16 @@ Default to shorter transitions than industry norms:
 
 Use asymmetric timing: appear instantly when summoned, fade out over 150ms when dismissed. This makes the interface feel responsive to user intent.
 
+## Pitfalls of local-first
+
+IndexedDB should not be adopted blindly. It is a storage layer; the architecture around it is the real work:
+
+- **Sync engine.** You either design your own — non-trivial engineering — or adopt an existing framework. Either way you are taking on a hosted service that tracks changes between the client and the database.
+- **Transport.** Expect to run a WebSocket (or equivalent) to push changes between client and server in real time. Plain HTTP polling defeats the point.
+- **Change capture on the server.** If your source of truth is Postgres, plan to consume the WAL (logical replication) to detect and fan out changes. Equivalent mechanisms exist for other databases, but you need to understand them before adopting this pattern.
+- **Conflict resolution.** Two clients editing the same field need a defined policy — last-write-wins, CRDT merge, or server-authoritative reject — chosen per entity, not hand-waved.
+- **Data migrations on user devices.** Schema changes execute in the browser on whatever app version each user happens to open. Migrations must compose across skipped versions and degrade safely when they fail.
+
 ## Anti-patterns
 
 ❌ **Don't wait for network requests before updating the UI.** Apply mutations locally first, sync in the background, and rollback only if the server rejects.
@@ -294,6 +304,10 @@ Use asymmetric timing: appear instantly when summoned, fade out over 150ms when 
 ❌ **Don't bundle all vendor code into a single chunk.** Split each npm package into its own chunk so cache invalidation is per-library, not per-app-revision.
 
 ❌ **Don't use long animation durations (>250ms) for frequent interactions.** Shorter transitions make the app feel faster; reserve longer durations for infrequent, high-impact moments.
+
+❌ **Don't ship IndexedDB hydration without a delta-sync channel.** Reading from local without a live sync engine serves indefinitely-stale data. The storage layer is the easy part; the sync engine is the work.
+
+❌ **Don't adopt optimistic updates without a rollback UX.** Silent reverts feel like bugs. Define how failures surface to the user before you ship the first `save()`.
 
 ❌ **Don't fetch data on every navigation if it's already local.** Hydrate from IndexedDB on boot, lazy-load heavy tables on demand, and treat the server as a sync target, not a source of truth for the UI.
 
